@@ -1,0 +1,80 @@
+Cisco 2901 - SSH Configuration Lab
+
+NOTE: - Replace interface/IP addresses if your topology uses different
+values. - This is a basic SSH username/password configuration. - It does
+NOT configure client public-key user authentication. - Save the
+configuration after completing the lab.
+
+1. Router Initial Configuration
+
+enable configure terminal hostname R1 no ip domain-lookup ip domain-name
+lab.local
+
+enable secret EnablePass123 username admin privilege 15 secret
+AdminPass123
+
+2. Configure Router Interface
+
+interface gigabitEthernet 0/0 description LAN-to-Switch ip address
+192.168.10.1 255.255.255.0 no shutdown exit
+
+3. Generate RSA Host Key
+
+crypto key generate rsa ! When prompted, enter 2048 if supported.
+
+ip ssh version 2
+
+4. Configure SSH-only Remote Access
+
+line vty 0 4 login local transport input ssh exec-timeout 5 0 exit
+
+5. Save Configuration
+
+end copy running-config startup-config
+
+6. Verification Commands
+
+show ip interface brief show ip ssh show running-config show crypto key
+mypubkey rsa show users show line
+
+7. Laptop / PC IP Configuration
+
+Example settings for a laptop in the 192.168.10.0/24 LAN:
+
+IP address: 192.168.10.10 Subnet mask: 255.255.255.0 Default gateway:
+192.168.10.1
+
+8. SSH Test from a Client
+
+ssh -l admin 192.168.10.1
+
+If using Windows PowerShell / OpenSSH:
+
+ssh admin@192.168.10.1
+
+9. Troubleshooting Checklist
+
+-   Confirm the router interface is up/up: show ip interface brief
+
+-   Confirm the client has an IP address in the correct subnet.
+
+-   Confirm the client default gateway is 192.168.10.1.
+
+-   Confirm SSH is enabled: show ip ssh
+
+-   Confirm VTY lines allow SSH and use the local user database: show
+    running-config
+
+-   Confirm RSA keys exist: show crypto key mypubkey rsa
+
+-   Test connectivity before SSH: ping 192.168.10.1
+
+IMPORTANT SECURITY NOTES
+
+-   Use SSH, not Telnet, for remote management.
+-   Never share router passwords or private keys.
+-   The router’s SSH host private key must remain on the router.
+-   The commands above configure password-based SSH login using a local
+    username.
+-   Client public-key authentication is a separate configuration and
+    depends on the exact Cisco IOS / Packet Tracer feature support.
