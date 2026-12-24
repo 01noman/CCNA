@@ -28,4 +28,5 @@ Cisco Packet Tracer lab Overview
 
 <p align="center">
   <img src="Screenshot 2026-12-23 123128.png" width="800" />
+  <img src="DHCP and Subnetting.png" width="800" />
 </p>
