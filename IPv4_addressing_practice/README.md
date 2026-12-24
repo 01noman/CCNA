@@ -4,7 +4,7 @@
 ### Objectives:
 - Set Router and switches hostname as R1 and sw1 and sw2
 - Set enable secrets "NetworkHacks"
-- Create a username "noman" with screts "123"
+- Create a username "noman" with screts "noman123"
 - Set line console password as "123". Password stored as encrypted in config file.
 - Configured IP address as per below plan
     - PC1: 1st useable IP
