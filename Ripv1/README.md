@@ -4,11 +4,7 @@ A multi-router network built in Cisco Packet Tracer, using RIP (Routing Informat
 
 ## Topology
 
-![Network topology](images/topology.png)
-
-### Interface labels
-
-![Topology with interface labels](images/topology-interfaces.png)
+![Network topology](ripv1routing.png)
 
 ## Devices
 
